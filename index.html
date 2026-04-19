@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Lounge Booking</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f0f0f;
+      color: white;
+      padding: 20px;
+    }
+    h2 { margin-top: 20px; }
+
+    select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+    }
+
+    .card {
+      background: #1c1c1c;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Бронирование</h1>
+
+<h2>⏰ Время</h2>
+<select id="time">
+  <option>18:00</option>
+  <option>18:30</option>
+  <option>19:00</option>
+  <option>19:30</option>
+</select>
+
+<h2>📍 Зона</h2>
+<select id="zone">
+  <option>Основная зона</option>
+  <option>VIP комната</option>
+</select>
+
+<h2>💨 Кальян</h2>
+<select id="flavor">
+  <option>Мята</option>
+  <option>Яблоко</option>
+  <option>Арбуз</option>
+</select>
+
+<select id="strength">
+  <option>Лёгкий</option>
+  <option>Средний</option>
+  <option>Крепкий</option>
+</select>
+
+<h2>🍹 Напитки</h2>
+
+<div class="card">
+  <img src="https://via.placeholder.com/300x150">
+  <p>Лимонад — 300₽</p>
+  <input type="checkbox" value="Лимонад">
+</div>
+
+<div class="card">
+  <img src="https://via.placeholder.com/300x150">
+  <p>Чай — 200₽</p>
+  <input type="checkbox" value="Чай">
+</div>
+
+<button onclick="submitOrder()">Забронировать</button>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.expand();
+
+  function submitOrder() {
+    const data = {
+      time: document.getElementById("time").value,
+      zone: document.getElementById("zone").value,
+      flavor: document.getElementById("flavor").value,
+      strength: document.getElementById("strength").value
+    };
+
+    tg.sendData(JSON.stringify(data));
+  }
+</script>
+
+</body>
+</html>
